@@ -5,7 +5,7 @@
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_pqn (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -17,11 +17,26 @@ module tt_um_example (
 );
 
   // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
-  assign uio_out = 0;
-  assign uio_oe  = 0;
+  reg signed [15:0] v;
+  reg signed [15:0] i;
+  wire mode;
+
+  assign uo_out  = v[7:0];
+  assign uio_out = v[15:8];
+  assign uio_oe  = 8'b11111111;
+  assign i[15:8]= {4'b0, ui_in[7:4]};
+  assign i[7:0] = {ui_in[3:1], 5'b0}; // Use the last 8 bits of ui_in as input current
+  assign mode = ui_in[0]; // Use the first bit of ui_in as mode
+
+  pqn pqn_inst(
+    .clk(clk),
+    .rst_n(rst_n),
+    .mode(mode),
+    .I_stim(i),
+    .v_out(v)
+  );
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
+  wire _unused = &{ena, uio_in};
 
 endmodule
