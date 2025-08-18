@@ -105,10 +105,10 @@ The ports usage of the top module is as follows:
 | --------------------------- | ---- | --------- | ------------------------------------ |
 | `clk` | 1 | Input | Clock signal |
 | `rst_n` | 1 | Input | Active-low reset signal |
-| `uio_oe` | 1 | Input | Set to 1 to enable outputs at all times |
-| `ui_in[1-7]` | 7 | Input | Input current, converted to 16 bits |
+| `uio_oe[7:0]` | 8 | Input | Set to 1 to enable outputs at all times |
+| `ui_in[7:1]` | 7 | Input | Input current, converted to 16 bits |
 | `ui_in[0]` | 1 | Input | Mode select input |
-| `uo_out[0:7], uio_out[0:7]` | 16 | Output | Signed 16-bit membrane voltage |
+| `uo_out[7:0], uio_out[7:0]` | 16 | Output | Signed 16-bit membrane voltage |
 
 [1] Nanami, T., & Kohno, T. (2023). Piecewise quadratic neuron model: A tool for close-to-biology spiking neuronal network simulation on dedicated hardware. Frontiers in Neuroscience, 16, 1069133.c  
 [2] Hodgkin, A. L. (1948). The local electric changes associated with repetitive action in a non-medullated axon. The Journal of physiology, 107(2), 165.
