@@ -8,14 +8,8 @@ import matplotlib.pyplot as plt
 
 bit_width = 16
 bit_move = 2**10
-max_val = 2**16
-border_val = 2**15-1
-
-def to_fixed_point(x):
-    if x > 0:
-        return int(round(x * bit_move)) & 0xFFFF
-    else:
-        return int(max_val + round(x * bit_move)) & 0xFFFF
+max_val = 2**bit_width
+border_val = 2**(bit_width-1)-1
 
 def from_fixed_point(x):
     if x > border_val:
@@ -29,7 +23,7 @@ async def test_project(dut):
     iterations = int(sim_time/0.0001)
     time = [i*0.0001 for i in range(iterations)]
 
-    # Set the clock period to 10 ns (100 KHz)
+    # Set the clock
     clock = Clock(dut.clk, 200, units="ns")
     cocotb.start_soon(clock.start())
 
@@ -60,9 +54,7 @@ async def test_project(dut):
         for _ in range(18*10):
             await ClockCycles(dut.clk, 1)
             await Timer(100, units="ns")
-            v = (dut.uio_out.value << 8) | dut.uo_out.value
 
-        # print(dut.vv.value)
         v = (dut.uio_out.value << 8) | dut.uo_out.value
         v_list.append(from_fixed_point(v))
         assert from_fixed_point(v) == float(ans)
@@ -98,9 +90,7 @@ async def test_project(dut):
         for _ in range(18*10):
             await ClockCycles(dut.clk, 1)
             await Timer(100, units="ns")
-            v = (dut.uio_out.value << 8) | dut.uo_out.value
 
-        # print(dut.vv.value)
         v = (dut.uio_out.value << 8) | dut.uo_out.value
         v_list.append(from_fixed_point(v))
         assert from_fixed_point(v) == float(ans)
