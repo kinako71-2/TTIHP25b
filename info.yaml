@@ -31,7 +31,6 @@ pinout:
   ui[5]: "Input Current [9]"
   ui[6]: "Input Current [10]"
   ui[7]: "Input Current [11]"
-
   # Outputs
   uo[0]: "Membrane Potential [0]"
   uo[1]: "Membrane Potential [1]"
